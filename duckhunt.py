@@ -3470,10 +3470,15 @@ def swim(server, channel, user):
     # wash duck bomb off
     if pc.istok_n(rdata[server, chan]['bombed'], duser, ',', '^', 0) is True:
         time_data(server, channel, duser, 'bombed', 'rem')
-        pc.privmsg_(server, channel, user.decode() + ' > Jumps into the duck pond, and rinses off the duck bombs, but ' + user.decode() + ' is now soggy for 1 hour \x034[-' + str(rxp) + ' xp]\x03')
+        pc.privmsg_(server, channel, user.decode() + ' > \x0314*SPLASH*\x03     Jumps into the duck pond and rinses off the duck bombs, but ' + user.decode() + ' is now soggy for 1 hour.    \x034[-' + str(rxp) + ' xp]\x03')
+        return
+    # confirmation, player has raincoat
+    if pc.istok_n(rdata[server, chan]['rain_coat'], duser, ',', '^', 0) is True:
+        time_data(server, channel, duser, 'rain_coat', 'rem')
+        pc.privmsg_(server, channel, user.decode() + ' > \x0314*SPLASH*\x03     Jumps into the duck pond and lost their rain coat. What are you doing? ' + user.decode() + ' is now soggy for 1 hour.    \x034[-' + str(rxp) + ' xp]\x03')
         return
     # confirmation
-    pc.privmsg_(server, channel, user.decode() + ' > Decideds to jump in the duck pond. What are you doing? ' + user.decode() + ' is now soggy for 1 hour \x034[-' + str(rxp) + ' xp]\x03')
+    pc.privmsg_(server, channel, user.decode() + ' > \x0314*SPLASH*\x03     Jumps into the duck pond. What are you doing? ' + user.decode() + ' is now soggy for 1 hour.    \x034[-' + str(rxp) + ' xp]\x03')
     return
 
 # ======================================================================================================================
@@ -3741,7 +3746,7 @@ def bang(server, channel, user):
                 if rdata[server, chan]['fatigue'] == '0':
                     rdata[server, chan]['fatigue'] = duser + '^' + str(pc.cputime())
                 else:
-                    rdata[server, chan]['fatigue'] = rdata[server, chan]['fatigue'] + ',' + user + '^' + str(pc.cputime())
+                    rdata[server, chan]['fatigue'] = rdata[server, chan]['fatigue'] + ',' + duser + '^' + str(pc.cputime())
                 pc.cnfwrite(rdata[server, chan]['config_file'], server + '_' + chan, 'fatigue', rdata[server, chan]['fatigue'])
                 pc.privmsg_(server, channel, user.decode() + ' > \x034has collapsed from fatigue and must rest for 2 hours!   [-' + str(rxp) + ' xp]\x03')
                 return
@@ -5284,7 +5289,10 @@ def last_duck(server, channel, user):
         pc.privmsg_(server, channel.encode(), user + ' > The last duck was seen: ' + mesg + ' ago.')
         return
     else:
-        pc.privmsg_(server, channel.encode(), user + ' > There is currently a duck in the area, fire!')
+        if game_rules(server, channel.lower(), 'bang') == 'off':
+            pc.privmsg_(server, channel.encode(), user + ' > There is currently a duck in the area!')
+        else:
+            pc.privmsg_(server, channel.encode(), user + ' > There is currently a duck in the area, fire!')
         return
 # ======================================================================================================================
 # Level Up function
