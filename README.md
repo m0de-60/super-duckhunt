@@ -16,7 +16,7 @@ Multi-threaded and asyncronous, better and faster, ported from the standalone v1
 
 <H2>VERSION & DEVELOPMENT NOTES:</H2>
 
-6-25-2026 Bug fix, player collapsing from fatigue sometimes causes game crash, fixed. Modified !swim to contain *splash* action and also if a player is wearing a rain coat when they use !swim they lose the rain coat. Modified !lastduck to have a more specific message when a duck is in the area, depending on if !bang/!bef is turned on or off.
+6-25-2026 Bug fix, player collapsing from fatigue sometimes causes game crash, fixed. User list was still not ammending properly when users were leaving the channel, fixed. (REQUIRES zCore sys_zcore.py UPDATE) Modified !swim to contain *splash* action and also if a player is wearing a rain coat when they use !swim they lose the rain coat. Modified !lastduck to have a more specific message when a duck is in the area, depending on if !bang/!bef is turned on or off.
 
 6-11-2026 Bug fixes and tweaks. When !bang command set is turned off (!bef only) !shop 10 (lucky charm) was not working. Rearranged !duckstats to show only relevent info pertaining to if !bang/!bef are off or on. Reorganized !rules and rearranged to show relevent info pertaining to if !bang/!bef are off or on.
 
