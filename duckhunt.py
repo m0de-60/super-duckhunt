@@ -4096,7 +4096,7 @@ def bang(server, channel, user):
                 rdata[server, chan]['duck'][int(duckid)] = duckstat
                 # duckdata = duckstat
 
-                pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The duck surivived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02     \x02\x037* GOLDEN DUCK DETECTED *\x02\x03')
+                pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The duck survived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02     \x02\x037* GOLDEN DUCK DETECTED *\x02\x03')
                 return
 
             # golden ducks
@@ -4112,7 +4112,7 @@ def bang(server, channel, user):
                         duckstat = pc.gettok(duckdata, 0, ',') + ',' + pc.gettok(duckdata, 1, ',') + ',' + str(duckhp) + ',' + pc.gettok(duckdata, 3, ',')
                         rdata[server, chan]['duck'][int(duckid)] = duckstat
                         duckdata = duckstat
-                        pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The GOLDEN DUCK surivived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02')
+                        pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The GOLDEN DUCK survived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02')
                         return
 
                 # duck survived - regular ammo
@@ -4122,7 +4122,7 @@ def bang(server, channel, user):
                     duckstat = pc.gettok(duckdata, 0, ',') + ',' + pc.gettok(duckdata, 1, ',') + ',' + str(duckhp) + ',' + pc.gettok(duckdata, 3, ',')
                     rdata[server, chan]['duck'][int(duckid)] = duckstat
                     duckdata = duckstat
-                    pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The GOLDEN DUCK surivived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02')
+                    pc.privmsg_(server, channel, user.decode() + ' > \x0314*BANG*\x03     The GOLDEN DUCK survived!     \x02\x034\\_O< [Life -' + str(ddmg) + ']\x03\x02')
                     return
 
                 # shot down the golden duck
